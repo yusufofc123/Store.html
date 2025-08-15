@@ -1,0 +1,397 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>luxyyofc</title>
+  <style>
+    /* Body & Background */
+    :root{
+      --blue1:#0061ff; --blue2:#60efff; --text:#333; --ok:#25D366; --ok-dark:#1ebe5d;
+      --card:#fff; --shadow:0 4px 12px rgba(0,0,0,.1);
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin:0; color:var(--text);
+      background:linear-gradient(135deg,#e0eafc,#cfdef3);
+    }/* Sticky Header */
+header{
+  position:sticky; top:0; z-index:1000;
+  background:linear-gradient(90deg,var(--blue1),var(--blue2));
+  color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+.header-inner{
+  max-width:1100px; margin:auto; padding:12px 16px;
+  display:flex; align-items:center; gap:12px; justify-content:space-between;
+}
+.brand{
+  display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.2rem;
+}
+.brand img{
+  width:48px; height:48px; border-radius:50%; object-fit:cover; border:2px solid #fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.2);
+}
+.actions{display:flex; gap:8px; align-items:center}
+.btn{
+  border:none; cursor:pointer; font-weight:700; border-radius:10px;
+  padding:10px 14px; transition:.2s; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+}
+.btn-primary{background:#ffffff20; color:#fff; border:1px solid #ffffff70}
+.btn-primary:hover{transform:translateY(-1px); background:#ffffff30}
+.btn-danger{background:#ff4d4f; color:#fff}
+.btn-danger:hover{filter:brightness(1.05)}
+
+/* Container Produk */
+.container{max-width:1100px; margin:auto; padding:20px}
+.product-list{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px;
+}
+.product{
+  background:var(--card); border-radius:15px; overflow:hidden; box-shadow:var(--shadow);
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.product:hover{transform:translateY(-6px); box-shadow:0 8px 18px rgba(0,0,0,.15)}
+.product img{width:100%; height:200px; object-fit:cover; transition:transform .3s}
+.product:hover img{transform:scale(1.05)}
+.product-content{padding:18px}
+.product h2{margin:0 0 8px; font-size:1.2rem; color:var(--blue1)}
+.product p{font-size:.95rem; line-height:1.5; margin:0 0 10px}
+.price{font-size:1.05rem; font-weight:800; color:#27ae60; margin:8px 0 14px}
+.btn-buy{
+  background:var(--ok); color:#fff; border-radius:10px; padding:10px 14px; font-weight:800; border:none; cursor:pointer;
+  transition:.2s;
+}
+.btn-buy:hover{background:var(--ok-dark); transform:scale(1.03)}
+
+/* Floating WhatsApp Button */
+.floating-whatsapp{
+  position:fixed; bottom:20px; right:20px; background:var(--ok);
+  width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 10px rgba(0,0,0,.2); transition:transform .2s, box-shadow .2s; z-index:9999; border:none; cursor:pointer;
+}
+.floating-whatsapp img{width:34px; height:34px}
+.floating-whatsapp:hover{transform:scale(1.1); box-shadow:0 6px 15px rgba(0,0,0,.3)}
+
+/* Modal (Popup) */
+.modal-backdrop{
+  position:fixed; inset:0; background:rgba(0,0,0,.35); display:none; align-items:center; justify-content:center; z-index:2000;
+  padding:16px;
+}
+.modal{width:100%; max-width:420px; background:#fff; border-radius:16px; box-shadow:0 12px 30px rgba(0,0,0,.2); overflow:hidden}
+.modal header{position:static; background:linear-gradient(90deg,var(--blue1),var(--blue2)); color:#fff; box-shadow:none}
+.modal header .title{padding:14px 16px; font-weight:800}
+.modal .content{padding:16px}
+.modal .actions{padding:0 16px 16px; display:flex; gap:10px; justify-content:flex-end}
+.row{display:flex; flex-direction:column; gap:6px; margin-bottom:12px}
+.row label{font-weight:700; font-size:.92rem}
+.row input{
+  padding:10px 12px; border:1px solid #dfe3e8; border-radius:10px; outline:none;
+}
+.muted{font-size:.85rem; color:#666}
+
+.btn-ghost{background:#f3f5f7; color:#111}
+.btn-ghost:hover{filter:brightness(1.02)}
+
+.choice-list{display:grid; gap:10px}
+.choice{display:flex; align-items:center; gap:10px; padding:12px; border:1px solid #e6e9ef; border-radius:12px; cursor:pointer}
+.choice:hover{background:#f7f9fc}
+.choice img{width:24px; height:24px}
+.hidden{display:none !important}
+
+/* Small badge for logged user */
+.user-chip{
+  background:#ffffff25; border:1px solid #ffffff70; color:#fff; padding:8px 10px; border-radius:12px; font-size:.9rem; display:flex; align-items:center; gap:8px;
+}
+
+  </style>
+</head>
+<body><!-- Header --><header>
+  <div class="header-inner">
+    <div class="brand">
+      <img src="https://files.catbox.moe/ambbny.jpg" alt="Logo Website">
+      <span>Produk luxyyofc</span>
+    </div>
+    <div class="actions">
+      <span id="userChip" class="user-chip hidden">👤 <span id="userNameChip"></span></span>
+      <button id="btnOpenSignup" class="btn btn-primary">Daftar / Masuk</button>
+      <button id="btnLogout" class="btn btn-danger hidden">Keluar</button>
+    </div>
+  </div>
+</header><!-- Konten Produk --><div class="container" id="produk">
+  <div class="product-list"><!-- Gunakan data-* untuk bawa info produk ke popup -->
+<div class="product">
+  <img src="https://files.catbox.moe/vd1pon.jpg" alt="Produk A">
+  <div class="product-content">
+    <h2>Uang Grow A Garden 150T</h2>
+    <p>Jika uang kalian grow a garden sangat sedikit dan produk ini sangat membantu untuk menambahkan uang kalian untuk event/update</p>
+    <div class="price">Rp 1.000</div>
+    <button class="btn-buy"
+      data-product="Uang Grow A Garden 150T"
+      data-price="1000"
+    >Beli Sekarang</button>
+  </div>
+</div>
+
+<div class="product">
+  <img src="https://files.catbox.moe/vd1pon.jpg" alt="Produk B">
+  <div class="product-content">
+    <h2>Uang Grow A Garden 250T</h2>
+    <p>Jika uang kalian grow a garden sangat sedikit dan produk ini sangat membantu untuk menambahkan uang kalian untuk event/update</p>
+    <div class="price">Rp 2.000</div>
+    <button class="btn-buy"
+      data-product="Uang Grow A Garden 250T"
+      data-price="2000"
+    >Beli Sekarang</button>
+  </div>
+</div>
+
+<div class="product">
+  <img src="https://files.catbox.moe/vd1pon.jpg" alt="Produk C">
+  <div class="product-content">
+    <h2>Uang Grow A Garden 350T</h2>
+    <p>Jika uang kalian grow a garden sangat sedikit dan produk ini sangat membantu untuk menambahkan uang kalian untuk event/update</p>
+    <div class="price">Rp 3.000</div>
+    <button class="btn-buy"
+      data-product="Uang Grow A Garden 350T"
+      data-price="3000"
+    >Beli Sekarang</button>
+  </div>
+</div>
+
+<div class="product">
+  <img src="https://files.catbox.moe/vd1pon.jpg" alt="Produk D">
+  <div class="product-content">
+    <h2>Uang Grow A Garden 450T</h2>
+    <p>Jika uang kalian grow a garden sangat sedikit dan produk ini sangat membantu untuk menambahkan uang kalian untuk event/update</p>
+    <div class="price">Rp 4.000</div>
+    <button class="btn-buy"
+      data-product="Uang Grow A Garden 450T"
+      data-price="4000"
+    >Beli Sekarang</button>
+  </div>
+</div>
+
+<div class="product">
+  <img src="https://files.catbox.moe/vd1pon.jpg" alt="Produk E">
+  <div class="product-content">
+    <h2>Uang Grow A Garden 650T</h2>
+    <p>Jika uang kalian grow a garden sangat sedikit dan produk ini sangat membantu untuk menambahkan uang kalian untuk event/update</p>
+    <div class="price">Rp 5.000</div>
+    <button class="btn-buy"
+      data-product="Uang Grow A Garden 650T"
+      data-price="5000"
+    >Beli Sekarang</button>
+  </div>
+</div>
+
+  </div>
+</div><!-- Floating WhatsApp Button --><button class="floating-whatsapp" id="fabWA" title="Chat Admin">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+</button><!-- MODAL: Signup/Login --><div id="modalSignup" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal" role="document">
+    <header><div class="title">Daftar / Masuk</div></header>
+    <div class="content">
+      <div class="row">
+        <label for="name">Nama</label>
+        <input id="name" type="text" placeholder="Nama lengkap" autocomplete="name"/>
+      </div>
+      <div class="row">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="nama@email.com" autocomplete="email"/>
+      </div>
+      <div class="row">
+        <label for="wa">Nomor WhatsApp</label>
+        <input id="wa" type="tel" placeholder="628xxxxxxx" autocomplete="tel"/>
+      </div>
+      <p class="muted">Data kamu disimpan di perangkat ini (localStorage) untuk memudahkan pembelian.</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost" id="cancelSignup">Batal</button>
+      <button class="btn btn-primary" id="saveSignup">Simpan</button>
+    </div>
+  </div>
+</div><!-- MODAL: Pilih Metode Pembelian --><div id="modalBuy" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal" role="document">
+    <header><div class="title">Pilih Metode Pembelian</div></header>
+    <div class="content">
+      <div class="row">
+        <div class="muted">Produk: <b id="buyProductName"></b></div>
+        <div class="muted">Harga: <b id="buyProductPrice"></b></div>
+      </div>
+      <div class="choice-list">
+        <div id="choiceWA" class="choice">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA"/>
+          <div>
+            <div><b>WhatsApp</b></div>
+            <div class="muted">Chat langsung ke admin dengan pesan otomatis.</div>
+          </div>
+        </div>
+        <div id="choiceEmail" class="choice">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Gmail_Icon.png" alt="Gmail"/>
+          <div>
+            <div><b>Gmail / Email</b></div>
+            <div class="muted">Buat email pesanan otomatis di aplikasi email kamu.</div>
+          </div>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:10px">Pastikan data profil sudah benar ya.</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ghost" id="cancelBuy">Tutup</button>
+    </div>
+  </div>
+</div><script>
+  // ====== KONFIGURASI ADMIN ======
+  const ADMIN_WA_NUMBER = "6287826231623"; // nomor WA kamu
+  const ADMIN_EMAIL = "yusuf20101512@gmail.com"; // email kamu
+
+  // ====== STATE & UTIL ======
+  let selectedProduct = { name: "", price: 0 };
+
+  const $ = (sel) => document.querySelector(sel);
+  const show = (el) => el.classList.remove("hidden");
+  const hide = (el) => el.classList.add("hidden");
+  const openModal = (el) => { el.style.display = "flex"; };
+  const closeModal = (el) => { el.style.display = "none"; };
+
+  function formatRupiah(n){
+    n = Number(n||0);
+    return n.toLocaleString("id-ID", { style:"currency", currency:"IDR", maximumFractionDigits:0 });
+  }
+
+  function getProfile(){
+    try{ return JSON.parse(localStorage.getItem("userProfile") || "{}"); }
+    catch(e){ return {}; }
+  }
+  function setProfile(p){
+    localStorage.setItem("userProfile", JSON.stringify(p));
+  }
+  function isProfileValid(p){
+    return p && p.name && p.email && p.wa;
+  }
+
+  function updateHeaderUI(){
+    const p = getProfile();
+    if(isProfileValid(p)){
+      $("#userNameChip").textContent = p.name;
+      show($("#userChip"));
+      hide($("#btnOpenSignup"));
+      show($("#btnLogout"));
+    }else{
+      hide($("#userChip"));
+      show($("#btnOpenSignup"));
+      hide($("#btnLogout"));
+    }
+  }
+
+  // ====== SIGNUP MODAL HANDLERS ======
+  $("#btnOpenSignup").addEventListener("click", ()=> {
+    // prefill jika ada
+    const p = getProfile();
+    $("#name").value = p.name || "";
+    $("#email").value = p.email || "";
+    $("#wa").value = p.wa || "";
+    openModal($("#modalSignup"));
+  });
+  $("#cancelSignup").addEventListener("click", ()=> closeModal($("#modalSignup")));
+  $("#saveSignup").addEventListener("click", ()=> {
+    const name = $("#name").value.trim();
+    const email = $("#email").value.trim();
+    const wa = $("#wa").value.trim();
+    if(!name || !email || !wa){
+      alert("Mohon lengkapi nama, email, dan nomor WhatsApp.");
+      return;
+    }
+    setProfile({ name, email, wa });
+    updateHeaderUI();
+    closeModal($("#modalSignup"));
+    // Jika barusan dari niat beli, lanjutkan buka modal beli
+    if(selectedProduct.name){
+      openModal($("#modalBuy"));
+    }
+  });
+
+  $("#btnLogout").addEventListener("click", ()=>{
+    if(confirm("Keluar dari akun di perangkat ini?")) {
+      localStorage.removeItem("userProfile");
+      updateHeaderUI();
+    }
+  });
+
+  // ====== BELI (POPUP PILIHAN) ======
+  // Attach ke semua tombol Beli
+  document.querySelectorAll(".btn-buy").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const p = getProfile();
+      selectedProduct = {
+        name: btn.dataset.product,
+        price: Number(btn.dataset.price||0)
+      };
+      $("#buyProductName").textContent = selectedProduct.name;
+      $("#buyProductPrice").textContent = formatRupiah(selectedProduct.price);
+
+      if(!isProfileValid(p)){
+        // belum daftar → buka signup dulu
+        openModal($("#modalSignup"));
+      }else{
+        // sudah daftar → langsung buka pilihan metode
+        openModal($("#modalBuy"));
+      }
+    });
+  });
+
+  $("#cancelBuy").addEventListener("click", ()=> closeModal($("#modalBuy")));
+
+  // WhatsApp choice
+  $("#choiceWA").addEventListener("click", ()=>{
+    const p = getProfile();
+    if(!isProfileValid(p)){ openModal($("#modalSignup")); return; }
+
+    const text = `Halo Admin, saya ${p.name} ingin membeli:\n`+
+                 `- Produk: ${selectedProduct.name}\n`+
+                 `- Harga: ${formatRupiah(selectedProduct.price)}\n`+
+                 `- Email: ${p.email}\n`+
+                 `- WA: ${p.wa}\n\n`+
+                 `Apakah stok tersedia?`;
+    const url = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(text)}`;
+    window.open(url, "_blank");
+  });
+
+  // Email choice (mailto)
+  $("#choiceEmail").addEventListener("click", ()=>{
+    const p = getProfile();
+    if(!isProfileValid(p)){ openModal($("#modalSignup")); return; }
+
+    const subject = `Pesanan ${selectedProduct.name} - ${p.name}`;
+    const body = `Halo Admin,\n\n`+
+                 `Saya ingin memesan:\n`+
+                 `- Produk: ${selectedProduct.name}\n`+
+                 `- Harga: ${formatRupiah(selectedProduct.price)}\n\n`+
+                 `Data saya:\n`+
+                 `- Nama: ${p.name}\n`+
+                 `- Email: ${p.email}\n`+
+                 `- WA: ${p.wa}\n\n`+
+                 `Mohon info ketersediaan dan cara pembayaran. Terima kasih.`;
+    const mailto = `mailto:${encodeURIComponent(ADMIN_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto;
+  });
+
+  // FAB WhatsApp (chat admin umum)
+  $("#fabWA").addEventListener("click", ()=>{
+    const p = getProfile();
+    const hello = isProfileValid(p)
+      ? `Halo Admin, saya ${p.name}. Saya ingin bertanya tentang produk.`
+      : `Halo Admin, saya ingin bertanya tentang produk.`;
+    const url = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(hello)}`;
+    window.open(url, "_blank");
+  });
+
+  // ====== INIT ======
+  window.addEventListener("load", ()=>{
+    updateHeaderUI();
+    // jika ada elemen "loading" di halaman lain, aman:
+    const loading = document.getElementById("loading");
+    if(loading) loading.classList.add("hidden");
+  });
+</script></body>
+</html>
